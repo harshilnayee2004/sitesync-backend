@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { getPayments, getAllPendingPayments, getPublicPayment, createPayment, markPaid, sendManualReminder } = require('../controllers/paymentController');
+const { protect } = require('../middleware/authMiddleware');
+router.get('/pending/all', protect, getAllPendingPayments);
+router.get('/public/:id', getPublicPayment);
+router.get('/:id/payments', protect, getPayments);
+router.post('/:id/payments', protect, createPayment);
+router.patch('/:id/payments/:paymentId/paid', protect, markPaid);
+router.post('/:id/payments/:paymentId/remind', protect, sendManualReminder);
+module.exports = router;
